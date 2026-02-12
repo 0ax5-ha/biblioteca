@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/biblioteca.css') }}">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-wrap">
+      <button type="button" class="theme-toggle" id="theme-toggle-auth" aria-label="Cambiar tema">🌙</button>
+    </div>
+    <div class="auth-box">
+      <h1 class="auth-logo">Biblioteca</h1>
+      <p class="auth-tagline">Inicia sesión o regístrate</p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">Iniciar sesión</button>
+        <button type="button" class="auth-tab" data-mode="register">Registrarse</button>
+      </div>
+      <form id="form-login" class="auth-form">
+        <label>RUT <input type="text" name="rut" placeholder="12.345.678-9" required></label>
+        <label>Contraseña <input type="password" name="password" placeholder="••••••••" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <form id="form-register" class="auth-form hidden">
+        <label>RUT <input type="text" name="rut" placeholder="12.345.678-9" required></label>
+        <label>Nombre <input type="text" name="nombre" placeholder="Tu nombre" required></label>
+        <label>Contraseña <input type="password" name="password" placeholder="Mínimo 4 caracteres" required minlength="4"></label>
+        <button type="submit">Registrarme</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-screen" class="app-screen hidden">
+    <header class="app-header">
+      <h1 class="app-logo">Biblioteca</h1>
+      <nav class="app-nav">
+        <button type="button" class="nav-btn active" data-view="catalogo">Catálogo</button>
+        <button type="button" class="nav-btn" data-view="mis-prestamos">Mis préstamos</button>
+        <button type="button" class="nav-btn admin-only hidden" data-view="admin">Administración</button>
+      </nav>
+      <div class="app-user">
+        <button type="button" class="theme-toggle" id="theme-toggle-app" aria-label="Cambiar tema">🌙</button>
+        <span id="user-name"></span>
+        <button type="button" id="btn-logout">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-catalogo" class="view active">
+        <h2 class="view-title">Catálogo</h2>
+        <p class="view-hint">Pasa el cursor para ver la sinopsis · Clic para pedir prestado · «Más info» para saber más del libro</p>
+        <div id="catalogo-grid" class="catalogo-grid"></div>
+      </section>
+
+      <section id="view-mis-prestamos" class="view">
+        <h2 class="view-title">Mis préstamos</h2>
+        <p class="filter">
+          <label><input type="checkbox" id="solo-activos" checked> Solo activos</label>
+        </p>
+        <div id="lista-mis-prestamos" class="lista"></div>
+      </section>
+
+      <section id="view-admin" class="view">
+        <h2 class="view-title">Administración</h2>
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin="libros">Agregar libro</button>
+          <button type="button" class="admin-tab" data-admin="usuarios">Usuarios</button>
+          <button type="button" class="admin-tab" data-admin="prestamos">Todos los préstamos</button>
+        </div>
+        <div id="admin-libros" class="admin-panel">
+          <form id="form-libro" class="card form-card">
+            <label>Título <input type="text" name="titulo" placeholder="Título" required></label>
+            <label>Autor <input type="text" name="autor" placeholder="Autor" required></label>
+            <label>Sinopsis <textarea name="sinopsis" rows="3" placeholder="Resumen del libro"></textarea></label>
+            <label>Portada (URL) <input type="url" name="cover_url" placeholder="https://covers.openlibrary.org/..."></label>
+            <label>Stock <input type="number" name="stock" min="0" value="1"></label>
+            <button type="submit">Agregar libro</button>
+          </form>
+        </div>
+        <div id="admin-usuarios" class="admin-panel hidden">
+          <div id="lista-admin-usuarios" class="lista"></div>
+        </div>
+        <div id="admin-prestamos" class="admin-panel hidden">
+          <p class="filter"><label><input type="checkbox" id="admin-solo-activos"> Solo activos</label></p>
+          <div id="lista-admin-prestamos" class="lista"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal-sinopsis" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3 id="modal-titulo"></h3>
+        <p id="modal-autor" class="modal-meta"></p>
+        <p id="modal-sinopsis-text" class="modal-sinopsis"></p>
+        <p id="modal-stock" class="modal-stock"></p>
+        <button type="button" class="modal-close">Cerrar</button>
+      </div>
+    </div>
+
+    <div id="modal-mas-info" class="modal modal-mas-info hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3 id="mas-info-titulo"></h3>
+        <p id="mas-info-autor" class="modal-meta"></p>
+        <div id="mas-info-loading" class="mas-info-loading">Cargando más información…</div>
+        <div id="mas-info-content" class="mas-info-content hidden"></div>
+        <button type="button" class="modal-close" id="mas-info-cerrar">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/biblioteca.js') }}"></script>
+</body>
+</html>
